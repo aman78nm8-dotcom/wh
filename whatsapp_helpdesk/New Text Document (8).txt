@@ -1,0 +1,1330 @@
+Instances
+GET
+List API instances
+Returns API-enabled instances available to the authenticated token.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Instances fetched
+{
+  "success": true,
+  "instances": [
+    {
+      "id": 10,
+      "instance_name": "Sales",
+      "instance_uniquename": "instance_123",
+      "status": "WORKING"
+    }
+  ]
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Examples
+curl
+request
+curl -X GET "https://api.wapilot.net/api/v2/instances" \ -H "token: YOUR_API_TOKEN"
+GET
+Show one API instance
+Returns details for one API-enabled instance owned by the authenticated token.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+Get instance status
+Returns the current messaging connection status for the instance.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/status
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+Get instance QR code
+Returns the current QR code when the instance needs to be connected.
+
+Important Note
+Use this endpoint instead of screenshot-based flows.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/qr-code
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+QR fetched
+{
+  "success": true,
+  "qr": "data:image/png;base64,..."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Start instance session
+Starts the messaging session for the instance.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/start
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+POST
+Restart instance session
+Restarts the messaging session for the instance.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/restart
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+POST
+Logout instance session
+Logs out the messaging session for the instance.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/logout
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+POST
+Troubleshoot instance session
+Recreates or repairs the messaging session for the instance.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/troubleshoot
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+Resolve LID to phone/chat id
+Resolves a contact LID to the matching phone/chat identifier when available.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/lids/{lid}
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+lid	Yes	Contact LID value.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+Resolve LID to phone/chat id
+Resolves a contact LID to the matching phone/chat identifier. Uses token scope. If the token owns multiple API instances, pass instance_id as query.
+
+Endpoint
+https://api.wapilot.net/api/v2/lids/{lid}
+Parameters
+Parameter	Required	Description
+lid	Yes	Contact LID value.
+instance_id	No	Optional instance unique name. Required when token has more than one API instance.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+Resolve phone/chat id to LID
+Resolves a phone/chat identifier to the matching contact LID when available.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/lids/pn/{phoneNumber}
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+phoneNumber	Yes	Phone number or chat identifier.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+Resolve phone/chat id to LID
+Resolves a phone/chat identifier to the matching contact LID. Uses token scope. If the token owns multiple API instances, pass instance_id as query.
+
+Endpoint
+https://api.wapilot.net/api/v2/lids/pn/{phoneNumber}
+Parameters
+Parameter	Required	Description
+phoneNumber	Yes	Phone number or chat identifier.
+instance_id	No	Optional instance unique name. Required when token has more than one API instance.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Queue Settings
+GET
+Get instance queue settings
+Returns queue settings for one instance and creates default settings when none exist.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/queue-settings
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+PUT
+Update instance queue settings
+Updates queue settings for one instance.
+
+Endpoint
+https://api.wapilot.net/api/v2/instances/{instance_id}/queue-settings
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Request Body Parameters
+Field	Required	Description
+min_gap_ms	Yes	Minimum delay between queued messages in milliseconds, from 0 to 600000.
+enabled	No	Whether instance queue delay settings are enabled.
+Request Body Example
+application/json
+{
+  "min_gap_ms": 2000,
+  "enabled": true
+}
+
+Response
+200
+Settings saved
+{
+  "success": true,
+  "message": "Queue settings saved for this instance.",
+  "data": {
+    "id": 1,
+    "scope_type": "instance",
+    "scope_id": 10,
+    "min_gap_ms": 2000,
+    "enabled": true
+  }
+}
+
+422
+Validation error
+Returned when required fields are missing or invalid.
+
+{
+  "success": false,
+  "message": "Validation failed.",
+  "errors": {
+    "chat_id": [
+      "The chat id field is required."
+    ]
+  },
+  "code": "VALIDATION_ERROR"
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Examples
+curl
+request
+curl -X PUT "https://api.wapilot.net/api/v2/instances/INSTANCE_ID/queue-settings" \ -H "token: YOUR_API_TOKEN" \ -H "Content-Type: application/json" \ -d '{"min_gap_ms":2000,"enabled":true}'
+Direct Messages
+POST
+Queue text message
+Queues a text message for asynchronous delivery.
+
+Important Note
+A successful response means the message was accepted into the API queue. Track final delivery using message_id.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/send-message
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Idempotency-Key	No	Unique key recommended for safe client retries.
+Request Body Parameters
+Field	Required	Description
+chat_id	Yes	Recipient phone number or chat id.
+text	Yes	Message text.
+Request Body Example
+application/json
+{
+  "chat_id": "201001234567@c.us",
+  "text": "Hello from API v2"
+}
+
+Response
+200
+Message queued
+{
+  "success": true,
+  "message": "Message queued successfully.",
+  "message_id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2",
+  "idempotency_key": "client-key-001",
+  "idempotent_replay": false
+}
+
+409
+Idempotency conflict
+{
+  "success": false,
+  "message": "Idempotency key was already used for another request.",
+  "code": "IDEMPOTENCY_KEY_CONFLICT"
+}
+
+422
+Validation error
+Returned when required fields are missing or invalid.
+
+{
+  "success": false,
+  "message": "Validation failed.",
+  "errors": {
+    "chat_id": [
+      "The chat id field is required."
+    ]
+  },
+  "code": "VALIDATION_ERROR"
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Examples
+curl
+request
+curl -X POST "https://api.wapilot.net/api/v2/INSTANCE_ID/send-message" \ -H "token: YOUR_API_TOKEN" \ -H "Idempotency-Key: send-text-001" \ -H "Content-Type: application/json" \ -d '{"chat_id":"201001234567","text":"Hello from API v2"}'
+json
+response
+200
+{
+  "success": true,
+  "message": "Message queued successfully.",
+  "message_id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2",
+  "idempotency_key": "send-text-001",
+  "idempotent_replay": false
+}
+
+POST
+Queue image message
+Queues an image message for asynchronous delivery.
+
+Important Note
+A successful response means the message was accepted into the API queue. Track final delivery using message_id.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/send-image
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Idempotency-Key	No	Unique key recommended for safe client retries.
+Request Body Parameters
+Field	Required	Description
+chat_id	Yes	Recipient phone number or chat id.
+image	Yes	Image file upload.
+caption	No	Optional media caption.
+Request Body Example
+multipart/form-data
+chat_id=201001234567 image=@/path/to/file caption=Product photo
+Response
+200
+Message queued
+{
+  "success": true,
+  "message": "Message queued successfully.",
+  "message_id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2",
+  "idempotency_key": "client-key-001",
+  "idempotent_replay": false
+}
+
+409
+Idempotency conflict
+{
+  "success": false,
+  "message": "Idempotency key was already used for another request.",
+  "code": "IDEMPOTENCY_KEY_CONFLICT"
+}
+
+422
+Validation error
+Returned when required fields are missing or invalid.
+
+{
+  "success": false,
+  "message": "Validation failed.",
+  "errors": {
+    "chat_id": [
+      "The chat id field is required."
+    ]
+  },
+  "code": "VALIDATION_ERROR"
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Examples
+curl
+request
+curl -X POST "https://api.wapilot.net/api/v2/INSTANCE_ID/send-image" \ -H "token: YOUR_API_TOKEN" \ -H "Idempotency-Key: send-image-001" \ -F "chat_id=201001234567" \ -F "caption=Product photo" \ -F "image=@/path/to/image.jpg"
+POST
+Queue file message
+Queues a file/document message for asynchronous delivery.
+
+Important Note
+A successful response means the message was accepted into the API queue. Track final delivery using message_id.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/send-file
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Idempotency-Key	No	Unique key recommended for safe client retries.
+Request Body Parameters
+Field	Required	Description
+chat_id	Yes	Recipient phone number or chat id.
+file	Yes	File upload.
+caption	No	Optional file caption.
+Request Body Example
+multipart/form-data
+chat_id=201001234567 file=@/path/to/file caption=Product photo
+Response
+200
+Message queued
+{
+  "success": true,
+  "message": "Message queued successfully.",
+  "message_id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2",
+  "idempotency_key": "client-key-001",
+  "idempotent_replay": false
+}
+
+409
+Idempotency conflict
+{
+  "success": false,
+  "message": "Idempotency key was already used for another request.",
+  "code": "IDEMPOTENCY_KEY_CONFLICT"
+}
+
+422
+Validation error
+Returned when required fields are missing or invalid.
+
+{
+  "success": false,
+  "message": "Validation failed.",
+  "errors": {
+    "chat_id": [
+      "The chat id field is required."
+    ]
+  },
+  "code": "VALIDATION_ERROR"
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Queue video message
+Queues a video message for asynchronous delivery.
+
+Important Note
+A successful response means the message was accepted into the API queue. Track final delivery using message_id.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/send-video
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Idempotency-Key	No	Unique key recommended for safe client retries.
+Request Body Parameters
+Field	Required	Description
+chat_id	Yes	Recipient phone number or chat id.
+video	Yes	Video file upload.
+caption	No	Optional media caption.
+Request Body Example
+multipart/form-data
+chat_id=201001234567 video=@/path/to/file caption=Product photo
+Response
+200
+Message queued
+{
+  "success": true,
+  "message": "Message queued successfully.",
+  "message_id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2",
+  "idempotency_key": "client-key-001",
+  "idempotent_replay": false
+}
+
+409
+Idempotency conflict
+{
+  "success": false,
+  "message": "Idempotency key was already used for another request.",
+  "code": "IDEMPOTENCY_KEY_CONFLICT"
+}
+
+422
+Validation error
+Returned when required fields are missing or invalid.
+
+{
+  "success": false,
+  "message": "Validation failed.",
+  "errors": {
+    "chat_id": [
+      "The chat id field is required."
+    ]
+  },
+  "code": "VALIDATION_ERROR"
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Queue interactive list message
+Queues an interactive list message for asynchronous delivery.
+
+Important Note
+A successful response means the message was accepted into the API queue. Track final delivery using message_id.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/send-list
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Idempotency-Key	No	Unique key recommended for safe client retries.
+Request Body Parameters
+Field	Required	Description
+chat_id	Yes	Recipient phone number or chat id.
+interactive	Yes	Interactive list payload.
+Request Body Example
+application/json
+{
+  "chat_id": "201001234567@c.us",
+  "interactive": {
+    "title": "Choose an option",
+    "description": "Please pick one item",
+    "button": "Open menu",
+    "sections": [
+      {
+        "title": "Main",
+        "rows": [
+          {
+            "title": "Sales",
+            "rowId": "sales",
+            "description": "Talk to sales"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+Response
+200
+Message queued
+{
+  "success": true,
+  "message": "Message queued successfully.",
+  "message_id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2",
+  "idempotency_key": "client-key-001",
+  "idempotent_replay": false
+}
+
+409
+Idempotency conflict
+{
+  "success": false,
+  "message": "Idempotency key was already used for another request.",
+  "code": "IDEMPOTENCY_KEY_CONFLICT"
+}
+
+422
+Validation error
+Returned when required fields are missing or invalid.
+
+{
+  "success": false,
+  "message": "Validation failed.",
+  "errors": {
+    "chat_id": [
+      "The chat id field is required."
+    ]
+  },
+  "code": "VALIDATION_ERROR"
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Message Query & Retry
+GET
+List pending direct messages
+Lists pending direct messages from the queue.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/messages
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+page	No	Page number.
+per_page	No	Items per page, from 1 to 100.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Pending messages listed
+{
+  "success": true,
+  "data": [],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total": 0,
+    "last_page": 1,
+    "has_more": false
+  }
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+GET
+List completed direct messages
+Lists completed direct messages, including successful and failed messages.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/messages/done
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+page	No	Page number.
+per_page	No	Items per page, from 1 to 100.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Done messages listed
+{
+  "success": true,
+  "data": [],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total": 0,
+    "last_page": 1,
+    "has_more": false
+  }
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+GET
+Get direct message by id
+Finds one direct message by id in pending or completed messages.
+
+Important Note
+Recommended after send: first poll this endpoint using the returned message_id, then use done list endpoints for history screens.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/messages/{message_id}
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+message_id	Yes	Message id returned by a send endpoint.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Message found
+{
+  "success": true,
+  "message": {
+    "id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2",
+    "status": "pending",
+    "chat_id": "201001234567"
+  }
+}
+
+404
+Message not found
+{
+  "success": false,
+  "message": "Message not found."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Examples
+curl
+request
+curl -X GET "https://api.wapilot.net/api/v2/INSTANCE_ID/messages/MESSAGE_ID" \ -H "token: YOUR_API_TOKEN"
+POST
+Retry one failed direct message
+Retries one failed direct message by moving it back to the queue as pending.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/messages/{message_id}/retry
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+message_id	Yes	Failed message id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Message retried
+{
+  "success": true,
+  "message": "Message retried successfully.",
+  "message_id": "d175b9ea-f7c1-4e23-8925-5b98ecacfed2"
+}
+
+404
+No failed message found
+{
+  "success": false,
+  "message": "Failed message not found."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Retry failed direct messages in bulk
+Retries failed direct messages for an instance with optional filters.
+
+Endpoint
+https://api.wapilot.net/api/v2/{instance_id}/messages/retry-all
+Parameters
+Parameter	Required	Description
+instance_id	Yes	Instance unique name or id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Request Body Parameters
+Field	Required	Description
+chat_id	No	Optional recipient filter.
+from	No	Optional start datetime filter.
+to	No	Optional end datetime filter.
+Request Body Example
+application/json
+{
+  "chat_id": "201001234567@c.us",
+  "from": "value",
+  "to": "value"
+}
+
+Campaigns
+GET
+List campaigns
+Lists campaigns for the authenticated API user.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns
+Parameters
+Parameter	Required	Description
+page	No	Page number.
+per_page	No	Items per page.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+POST
+Create campaign
+Creates a campaign.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Request Body Parameters
+Field	Required	Description
+name	Yes	Campaign name.
+instance_ids	No	Optional list of instance ids/unique names.
+Request Body Example
+application/json
+{
+  "name": "value",
+  "instance_ids": [
+    "INSTANCE_ID"
+  ]
+}
+
+Response
+200
+Campaign created
+{
+  "success": true,
+  "message": "Campaign created successfully.",
+  "campaign_id": 123
+}
+
+422
+Validation error
+Returned when required fields are missing or invalid.
+
+{
+  "success": false,
+  "message": "Validation failed.",
+  "errors": {
+    "chat_id": [
+      "The chat id field is required."
+    ]
+  },
+  "code": "VALIDATION_ERROR"
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Examples
+curl
+request
+curl -X POST "https://api.wapilot.net/api/v2/campaigns" \ -H "token: YOUR_API_TOKEN" \ -H "Content-Type: application/json" \ -d '{"name":"June follow up","instance_ids":["INSTANCE_ID"]}'
+GET
+Get campaign delay settings
+Returns delay settings for a campaign.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/delay
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+PUT
+Update campaign delay settings
+Updates delay settings for a campaign.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/delay
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Request Body Parameters
+Field	Required	Description
+min_gap_ms	Yes	Minimum delay between campaign messages in milliseconds.
+enabled	No	Whether campaign delay settings are enabled.
+Request Body Example
+application/json
+{
+  "min_gap_ms": 2000,
+  "enabled": true
+}
+
+GET
+List campaign messages
+Lists campaign messages.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/messages
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+page	No	Page number.
+per_page	No	Items per page.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+POST
+Add campaign messages
+Adds pending messages to a campaign.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/messages
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Request Body Parameters
+Field	Required	Description
+messages	Yes	Array of campaign message payloads.
+Request Body Example
+application/json
+{
+  "messages": "Hello from API v2"
+}
+
+Examples
+curl
+request
+curl -X POST "https://api.wapilot.net/api/v2/campaigns/CAMPAIGN_ID/messages" \ -H "token: YOUR_API_TOKEN" \ -H "Content-Type: application/json" \ -d '{"messages":[{"chat_id":"201001234567","text":"Campaign message"}]}'
+DELETE
+Delete pending campaign messages
+Deletes pending campaign messages.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/messages
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+Get campaign message stats
+Returns campaign message counts grouped by lifecycle status.
+
+Important Note
+success_count includes success-like statuses: success, sent, delivered, and read. failed_count includes failed and canceled.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/messages/stats
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Stats returned
+{
+  "success": true,
+  "data": {
+    "pending_count": 10,
+    "success_count": 50,
+    "failed_count": 2
+  }
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+GET
+List queued campaign messages
+Lists queued campaign messages.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/messages/queue
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+GET
+List done campaign messages
+Lists completed campaign messages.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/messages/done
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+POST
+Start campaign
+Starts sending a campaign.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/start
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Action accepted
+{
+  "success": true,
+  "message": "Campaign action completed successfully."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Schedule campaign
+Schedules a campaign to start later.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/schedule
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Request Body Parameters
+Field	Required	Description
+scheduled_at	Yes	Scheduled datetime.
+Request Body Example
+application/json
+{
+  "scheduled_at": "2026-06-10T15:00:00Z"
+}
+
+Response
+200
+Action accepted
+{
+  "success": true,
+  "message": "Campaign action completed successfully."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+DELETE
+Unschedule campaign
+Removes a scheduled campaign start time.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/schedule
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Action accepted
+{
+  "success": true,
+  "message": "Campaign action completed successfully."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Pause campaign
+Pauses an active campaign.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/pause
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Action accepted
+{
+  "success": true,
+  "message": "Campaign action completed successfully."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Reset failed campaign messages
+Moves failed campaign messages back to pending.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/reset-failed
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Action accepted
+{
+  "success": true,
+  "message": "Campaign action completed successfully."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Force finish campaign
+Force finishes a campaign and marks remaining pending campaign messages as failed.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/finish
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Action accepted
+{
+  "success": true,
+  "message": "Campaign action completed successfully."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+POST
+Copy campaign
+Creates a new campaign by copying an existing campaign.
+
+Endpoint
+https://api.wapilot.net/api/v2/campaigns/{campaign}/copy
+Parameters
+Parameter	Required	Description
+campaign	Yes	Campaign id.
+Request Headers
+Header	Required	Description
+token	Yes	Your API token.
+Response
+200
+Action accepted
+{
+  "success": true,
+  "message": "Campaign action completed successfully."
+}
+
+401
+Authentication error
+Returned when the API token is missing, invalid, or expired.
+
+{
+  "success": false,
+  "message": "Unauthorized: Invalid API token.",
+  "code": "TOKEN_INVALID"
+}
+
+Webhooks
+WEBHOOK
+message event
+Delivered when a supported message webhook payload is emitted.
+
+Important Note
+Public webhook events are message and message.any.
+
+Endpoint
+https://api.wapilot.net/api/v2/Configured webhook URL
+Examples
+json
+payload
+{
+  "event": "message",
+  "instance_id": "INSTANCE_ID",
+  "message": {
+    "id": "MESSAGE_ID",
+    "chat_id": "201001234567",
+    "text": "Hello"
+  }
+}
+
+WEBHOOK
+message.any event
+Delivered for the broad message.any event stream.
+
+Important Note
+Webhook signature shared secret is not part of the current public v2 contract.
+
+Endpoint
+https://api.wapilot.net/api/v2/Configured webhook URL
+Examples
+json
+payload
+{
+  "event": "message.any",
+  "instance_id": "INSTANCE_ID",
+  "payload": {}
+}
